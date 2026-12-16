@@ -10,3 +10,4 @@ ir a mongodbatlas y añadir la regla de 0.0.0.0 para todos los dominios
 
 
 pruebaa
+prueba2despliegue
