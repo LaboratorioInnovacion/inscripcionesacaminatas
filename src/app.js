@@ -5,7 +5,7 @@ const { Usuario } = require("./modelos/usuario");
 const {
   crearServicioInscripcionesMongo,
 } = require("./servicios/inscripciones-mongo");
-const { crearApp } = require("./app");
+const { crearApp } = require("./crear-app");
 
 const entrada = express();
 let preparacion;
