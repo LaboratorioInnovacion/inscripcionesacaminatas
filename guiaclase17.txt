@@ -7,3 +7,6 @@ agregar vercel.json quitar el test
 subir proyecto a github
 abrir vercel ubicar el proyecto, agregar las variables de entorno y desplegar
 ir a mongodbatlas y añadir la regla de 0.0.0.0 para todos los dominios
+
+
+pruebaa
