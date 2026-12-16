@@ -1,0 +1,9 @@
+importar proyecto
+modificar app.js y renombrarlo a crear-app.js
+modificar importancion en index.js
+crear un nuevo app.js para que vercel lo detecte
+agregar codigo de manejo de errores en despliegue
+agregar vercel.json quitar el test
+subir proyecto a github
+abrir vercel ubicar el proyecto, agregar las variables de entorno y desplegar
+ir a mongodbatlas y añadir la regla de 0.0.0.0 para todos los dominios

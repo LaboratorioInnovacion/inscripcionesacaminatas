@@ -1,0 +1,36 @@
+<header class="cabecera-pagina">
+ <p class="etiqueta"><%= seccion %></p>
+ <h1><%= titulo %></h1>
+</header>
+<% if (error) { %>
+ <p class="error" role="alert"><%= error %></p>
+<% } %>
+<form action="/inscripciones" method="post" class="formulario">
+ <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+ <label for="participante">Participante</label>
+ <input
+ id="participante"
+ name="participante"
+ value="<%= valores.participante || '' %>"
+ required
+ >
+ <label for="recorrido">Recorrido</label>
+ <select id="recorrido" name="recorrido" required>
+ <option value="">Seleccionar</option>
+ <option value="Sendero del arroyo">Sendero del arroyo</option>
+ <option value="Mirador del bosque">Mirador del bosque</option>
+ </select>
+ <label for="fecha">Fecha</label>
+ <input id="fecha" name="fecha" type="date" value="<%= valores.fecha || '' %>" required>
+  <label for="lugares">Cantidad de lugares</label>
+ <input
+ id="lugares"
+ name="lugares"
+ type="number"
+ min="1"
+ max="5"
+ value="<%= valores.lugares || '' %>"
+ required
+ >
+ <button type="submit">Confirmar inscripción</button>
+</form>

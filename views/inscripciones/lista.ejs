@@ -1,0 +1,206 @@
+<header class="cabecera-pagina">
+ <div>
+ <p class="etiqueta"><%= seccion %></p>
+ <h1><%= titulo %></h1>
+ </div>
+ <% if (usuario) { %>
+    <a class="boton" href="/inscripciones/nueva">Nueva inscripción</a>
+ <% } %>
+</header>
+<form action="/inscripciones" method="get" aria-label="Consultar inscripciones">
+ <label for="q">Buscar por participante</label>
+ <input id="q" name="q" value="<%= criterios.q %>" maxlength="60">
+ <label for="recorrido">Recorrido</label>
+ <input id="recorrido" name="recorrido" value="<%= criterios.recorrido %>" maxlength="80"
+list="opciones-filtro">
+ <datalist id="opciones-filtro">
+ <option value="Sendero del arroyo"></option>
+ <option value="Mirador del bosque"></option>
+ </datalist>
+ <label for="orden">Ordenar por</label>
+ <select id="orden" name="orden">
+ <option value="participante" <%= criterios.orden === "participante" ? "selected" : ""
+%>>Participante</option>
+ <option value="lugares-asc" <%= criterios.orden === "lugares-asc" ? "selected" : "" %>>Lugares de
+menor a mayor</option>
+ <option value="lugares-desc" <%= criterios.orden === "lugares-desc" ? "selected" : "" %>>Lugares de
+mayor a menor</option>
+ </select>
+ <label for="limite">Resultados por página (1 a 20)</label>
+ <input id="limite" name="limite" type="number" min="1" max="20" value="<%= criterios.limite %>">
+ <button type="submit">Buscar</button>
+ <a href="/inscripciones">Limpiar criterios</a>
+</form>
+<p>Total de coincidencias: <%= resultado.total %></p>
+<% if (inscripciones.length === 0) { %>
+ <% if (resultado.total === 0) { %>
+ <p>No hay coincidencias para estos criterios.</p>
+ <% } else { %>
+ <p>Esta página no tiene resultados. La consulta sí tiene coincidencias.</p>
+ <a href="<%= enlacePagina(1) %>">Volver a la primera página</a>
+ <% } %>
+<% } else { %>
+ <section class="grilla" aria-label="Inscripciones registradas">
+ <% inscripciones.forEach((inscripcion) => { %>
+ <article class="tarjeta">
+ <h2><%= inscripcion.participante %></h2>
+ <p><%= inscripcion.recorrido %></p>
+ <p><%= inscripcion.fecha %> · <%= inscripcion.lugares %> lugar(es)</p>
+ <p>Estado: <%= inscripcion.estado %></p>
+ <p>ID: <%= inscripcion.id %></p>
+ <% if (usuario && usuario.id === inscripcion.propietario) { %>
+ <p><a href="/inscripciones/<%= inscripcion.id %>/autor">Ver cuenta creadora</a></p>
+ <a href="/inscripciones/<%= inscripcion.id %>/editar">Editar inscripción</a>
+ <p><a href="/inscripciones/<%= inscripcion.id %>/estado">Cambiar estado</a></p>
+ <p><a href="/inscripciones/<%= inscripcion.id %>/eliminar">Eliminar inscripción</a></p>
+ <% } %>
+</article>
+ <% }) %>
+ </section>
+<% } %>
+<% if (resultado.paginas > 0 && resultado.pagina <= resultado.paginas) { %>
+ <nav aria-label="Páginas de resultados">
+ <p>Página <%= resultado.pagina %> de <%= resultado.paginas %></p>
+ <% if (resultado.pagina > 1) { %>
+ <a href="<%= enlacePagina(resultado.pagina - 1) %>">Anterior</a>
+ <% } %>
+ <% if (resultado.pagina < resultado.paginas) { %>
+ <a href="<%= enlacePagina(resultado.pagina + 1) %>">Siguiente</a>
+ <% } %>
+ </nav>
+<% } %>
+<!-- <header class="cabecera-pagina">
+ <div>
+ <p class="etiqueta"><%= seccion %></p>
+ <h1><%= titulo %></h1>
+ </div>
+ <% if (usuario) { %>
+ <a class="boton" href="/inscripciones/nueva">Nueva inscripción</a>
+ <% } %>
+</header>
+<form action="/inscripciones" method="get" aria-label="Consultar inscripciones">
+ <label for="q">Buscar por participante</label>
+ <input id="q" name="q" value="<%= criterios.q %>" maxlength="60">
+ <label for="recorrido">Recorrido</label>
+ <input id="recorrido" name="recorrido" value="<%= criterios.recorrido %>" maxlength="80"
+list="opciones-filtro">
+ <datalist id="opciones-filtro">
+ <option value="Sendero del arroyo"></option>
+ <option value="Mirador del bosque"></option>
+ </datalist>
+ <label for="orden">Ordenar por</label>
+ <select id="orden" name="orden">
+    <option value="participante" <%= criterios.orden === "participante" ? "selected" : ""
+%>>Participante</option>
+ <option value="lugares-asc" <%= criterios.orden === "lugares-asc" ? "selected" : "" %>>Lugares de
+menor a mayor</option>
+ <option value="lugares-desc" <%= criterios.orden === "lugares-desc" ? "selected" : "" %>>Lugares de
+mayor a menor</option>
+ </select>
+ <label for="limite">Resultados por página (1 a 20)</label>
+ <input id="limite" name="limite" type="number" min="1" max="20" value="<%= criterios.limite %>">
+ <button type="submit">Buscar</button>
+ <a href="/inscripciones">Limpiar criterios</a>
+</form>
+<p>Total de coincidencias: <%= resultado.total %></p>
+<% if (inscripciones.length === 0) { %>
+ <% if (resultado.total === 0) { %>
+ <p>No hay coincidencias para estos criterios.</p>
+ <% } else { %>
+ <p>Esta página no tiene resultados. La consulta sí tiene coincidencias.</p>
+ <a href="<%= enlacePagina(1) %>">Volver a la primera página</a>
+ <% } %>
+<% } else { %>
+ <section class="grilla" aria-label="Inscripciones registradas">
+ <% inscripciones.forEach((inscripcion) => { %>
+ <article class="tarjeta">
+ <h2><%= inscripcion.participante %></h2>
+ <p><%= inscripcion.recorrido %></p>
+ <p><%= inscripcion.fecha %> · <%= inscripcion.lugares %> lugar(es)</p>
+ <p>Estado: <%= inscripcion.estado %></p>
+ <p>ID: <%= inscripcion.id %></p>
+ <% if (usuario) { %>
+ <a href="/inscripciones/<%= inscripcion.id %>/editar">Editar inscripción</a>
+ <p><a href="/inscripciones/<%= inscripcion.id %>/estado">Cambiar estado</a></p>
+ <p><a href="/inscripciones/<%= inscripcion.id %>/eliminar">Eliminar inscripción</a></p>
+ <% } %>
+</article>
+ <% }) %>
+ </section>
+<% } %>
+<% if (resultado.paginas > 0 && resultado.pagina <= resultado.paginas) { %>
+ <nav aria-label="Páginas de resultados">
+ <p>Página <%= resultado.pagina %> de <%= resultado.paginas %></p>
+ <% if (resultado.pagina > 1) { %>
+ <a href="<%= enlacePagina(resultado.pagina - 1) %>">Anterior</a>
+ <% } %>
+ <% if (resultado.pagina < resultado.paginas) { %>
+ <a href="<%= enlacePagina(resultado.pagina + 1) %>">Siguiente</a>
+ <% } %>
+ </nav>
+<% } %>
+<!-- <header class="cabecera-pagina">
+ <div>
+ <p class="etiqueta"><%= seccion %></p>
+ <h1><%= titulo %></h1>
+ </div>
+ <a class="boton" href="/inscripciones/nueva">Nueva inscripción</a>
+</header>
+<form action="/inscripciones" method="get" aria-label="Consultar inscripciones">
+ <label for="q">Buscar por participante</label>
+ <input id="q" name="q" value="<%= criterios.q %>" maxlength="60">
+ <label for="recorrido">Recorrido</label>
+ <input id="recorrido" name="recorrido" value="<%= criterios.recorrido %>" maxlength="80"
+list="opciones-filtro">
+ <datalist id="opciones-filtro">
+ <option value="Sendero del arroyo"></option>
+ <option value="Mirador del bosque"></option>
+ </datalist>
+ <label for="orden">Ordenar por</label>
+ <select id="orden" name="orden">
+ <option value="participante" <%= criterios.orden === "participante" ? "selected" : ""
+%>>Participante</option>
+ <option value="lugares-asc" <%= criterios.orden === "lugares-asc" ? "selected" : "" %>>Lugares de
+menor a mayor</option>
+ <option value="lugares-desc" <%= criterios.orden === "lugares-desc" ? "selected" : "" %>>Lugares de
+mayor a menor</option>
+ </select>
+ <label for="limite">Resultados por página (1 a 20)</label>
+ <input id="limite" name="limite" type="number" min="1" max="20" value="<%= criterios.limite %>">
+ <button type="submit">Buscar</button>
+ <a href="/inscripciones">Limpiar criterios</a>
+</form>
+<p>Total de coincidencias: <%= resultado.total %></p>
+<% if (inscripciones.length === 0) { %>
+ <% if (resultado.total === 0) { %>
+ <p>No hay coincidencias para estos criterios.</p>
+ <% } else { %>
+ <p>Esta página no tiene resultados. La consulta sí tiene coincidencias.</p>
+ <a href="<%= enlacePagina(1) %>">Volver a la primera página</a>
+ <% } %>
+<% } else { %>
+ <section class="grilla" aria-label="Inscripciones registradas">
+ <% inscripciones.forEach((inscripcion) => { %>
+ <article class="tarjeta">
+ <h2><%= inscripcion.participante %></h2>
+ <p><%= inscripcion.recorrido %></p>
+ <p><%= inscripcion.fecha %> · <%= inscripcion.lugares %> lugar(es)</p>
+ <p>Estado: <%= inscripcion.estado %></p>
+ <p>ID: <%= inscripcion.id %></p>
+ <a href="/inscripciones/<%= inscripcion.id %>/editar">Editar inscripción</a>
+ <p><a href="/inscripciones/<%= inscripcion.id %>/estado">Cambiar estado</a></p>
+ <p><a href="/inscripciones/<%= inscripcion.id %>/eliminar">Eliminar inscripción</a></p>
+</article>
+ <% }) %>
+ </section>
+<% } %>
+<% if (resultado.paginas > 0 && resultado.pagina <= resultado.paginas) { %>
+ <nav aria-label="Páginas de r<p>Página <%= resultado.pagina %> de <%= resultado.paginas %></p>
+ <% if (resultado.pagina > 1) { %>
+ <a href="<%= enlacePagina(resultado.pagina - 1) %>">Anterior</a>
+ <% } %>
+ <% if (resultado.pagina < resultado.paginas) { %>
+ <a href="<%= enlacePagina(resultado.pagina + 1) %>">Siguiente</a>
+ <% } %>
+ </nav>
+<% } %> --> -->

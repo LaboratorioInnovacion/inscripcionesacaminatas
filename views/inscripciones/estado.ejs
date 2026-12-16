@@ -1,0 +1,20 @@
+<section class="formulario">
+ <h1>Cambiar estado</h1>
+ <p>Se modifica solo estado. Los demás datos se conservan.</p>
+ <% if (error) { %>
+ <p role="alert"><%= error %></p>
+ <% } %>
+ <form action="/inscripciones/<%= id %>/estado" method="post">
+ <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+ <label for="estado">Cambiar estado</label>
+ <select id="estado" name="estado" required>
+ <option value="">Elegí una opción</option>
+ <option value="pendiente" <%= valores.estado === "pendiente" ? "selected" : "" %>>Pendiente</
+option>
+ <option value="confirmada" <%= valores.estado === "confirmada" ? "selected" : "" %>>Confirmada</
+option>
+ </select>
+ <button type="submit">Guardar estado</button>
+ <a href="/inscripciones">Cancelar</a>
+ </form>
+</section>

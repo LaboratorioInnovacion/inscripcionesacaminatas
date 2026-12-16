@@ -1,0 +1,89 @@
+section class="panel-formulario">
+ <p class="etiqueta"><%= seccion %></p>
+ <h1><%= titulo %></h1>
+ <% if (error) { %>
+ <p class="error" role="alert"><%= error %></p>
+ <% } %>
+ <form action="/inscripciones/<%= id %>/editar" method="post" class="formulario">
+ <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+ <label for="participante">Participante</label>
+ <input id="participante" name="participante" value="<%= valores.participante %>" required>
+ <label for="recorrido">Recorrido</label>
+ <select id="recorrido" name="recorrido" required>
+ <option value=""
+ <%= !["Sendero del arroyo", "Mirador del bosque"].includes(valores.recorrido)
+ ? "selected" : "" %>>Seleccionar recorrido</option>
+ <option value="Sendero del arroyo"
+ <%= valores.recorrido === "Sendero del arroyo" ? "selected" : "" %>
+ >Sendero del arroyo</option>
+ <option value="Mirador del bosque"
+ <%= valores.recorrido === "Mirador del bosque" ? "selected" : "" %>
+ >Mirador del bosque</option>
+ </select>
+ <label for="fecha">Fecha (texto, como se guarda en este proyecto)</label>
+ <input id="fecha" name="fecha" value="<%= valores.fecha %>" required>
+ <label for="lugares">Cantidad de lugares</label>
+ <input id="lugares" name="lugares" type="number" min="1" max="5" step="1"
+ value="<%= valores.lugares %>" required>
+ <label for="estado">Estado</label>
+ <select id="estado" name="estado" required>
+ <option value=""
+ <%= !["pendiente", "confirmada"].includes(valores.estado)
+ ? "selected" : "" %>>Seleccionar estado</option>
+ <option value="pendiente"
+ <%= valores.estado === "pendiente" ? "selected" : "" %>
+ >Pendiente</option>
+ <option value="confirmada"
+ <%= valores.estado === "confirmada" ? "selected" : "" %>
+ >Confirmada</option>
+ </select>
+ <button type="submit">Guardar cambios</button>
+ <a href="/inscripciones">Cancelar y volver al listado</a>
+ </form>
+</section>
+<!-- <section class="panel-formulario">
+  <p class="etiqueta"><%= seccion %></p>
+  <h1><%= titulo %></h1>
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+  <form action="/inscripciones/<%= id %>/editar" method="post" class="formulario">
+    <label for="participante">Participante</label>
+    <input id="participante" name="participante" value="<%= valores.participante %>" required>
+    <label for="recorrido">Recorrido</label>
+    <select id="recorrido" name="recorrido" required>
+      <option value=""
+        <%= !["Sendero del arroyo", "Mirador del bosque"].includes(valores.recorrido)
+          ? "selected" : "" %>>Seleccionar recorrido</option>
+      <option value="Sendero del arroyo"
+        <%= valores.recorrido === "Sendero del arroyo" ? "selected" : "" %>
+      >Sendero del arroyo</option>
+      <option value="Mirador del bosque"
+        <%= valores.recorrido === "Mirador del bosque" ? "selected" : "" %>
+      >Mirador del bosque</option>
+    </select>
+
+    <label for="fecha">Fecha (texto, como se guarda en este proyecto)</label>
+    <input id="fecha" name="fecha" value="<%= valores.fecha %>" required>
+
+    <label for="lugares">Cantidad de lugares</label>
+    <input id="lugares" name="lugares" type="number" min="1" max="5" step="1"
+      value="<%= valores.lugares %>" required>
+
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado" required>
+      <option value=""
+        <%= !["pendiente", "confirmada"].includes(valores.estado)
+          ? "selected" : "" %>>Seleccionar estado</option>
+      <option value="pendiente"
+        <%= valores.estado === "pendiente" ? "selected" : "" %>
+      >Pendiente</option>
+      <option value="confirmada"
+        <%= valores.estado === "confirmada" ? "selected" : "" %>
+      >Confirmada</option>
+    </select>
+
+    <button type="submit">Guardar cambios</button>
+    <a href="/inscripciones">Cancelar y volver al listado</a>
+  </form>
+</section> -->
