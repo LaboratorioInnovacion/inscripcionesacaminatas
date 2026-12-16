@@ -7,7 +7,7 @@ const {
   crearServicioInscripcionesMongo,
 } = require("./servicios/inscripciones-mongo");
 const { Usuario } = require("./modelos/usuario");
-const { crearApp } = require("./app");
+const { crearApp } = require("./crear-app");
 
 async function main() {
   const { puerto, formatoRegistro } = leerConfiguracion();
